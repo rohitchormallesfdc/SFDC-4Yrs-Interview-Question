@@ -72,4 +72,7 @@ ANS : Role Hierarchy and Sharing Rules both help with record level access but th
 
 Sharing Rules come into picture when Role Hierarchy is not enough. For example in our WLM project, if a Processor from the East Region and a Processor from the West Region both need to work on the same Claim record, Role Hierarchy cannot help because they are at the same level in different branches. In this case we create a Sharing Rule to open up access between these two groups. There are two types of Sharing Rules — Owner Based Sharing Rules where you share records based on who owns them, for example all records owned by East Region role are shared with West Region role, and Criteria Based Sharing Rules where you share records based on field values on the record, for example all Claim records where Status is Under Review are shared with the Warranty Admin group. Criteria Based Sharing Rules are more powerful and flexible because they work on field values and not just ownership.
 
-Simple rule to remember — use Role Hierarchy when access should flow based on reporting structure, and use Sharing Rules when two different groups or roles need to collaborate on records and hierarchy cannot connect them
+Simple rule to remember — use Role Hierarchy when access should flow based on reporting structure, and use Sharing Rules when two different groups or roles
+need to collaborate on records and hierarchy cannot connect them
+Role Hierarchy = Elevator. Only goes up.
+Sharing Rules = Bridge. Connects any two sides.
