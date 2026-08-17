@@ -76,3 +76,16 @@ Simple rule to remember — use Role Hierarchy when access should flow based on 
 need to collaborate on records and hierarchy cannot connect them
 Role Hierarchy = Elevator. Only goes up.
 Sharing Rules = Bridge. Connects any two sides.
+
+6 : What is OWD — Organization Wide Default? In your WLM project what OWD settings did you use and why? What happens if you set OWD to Private on the Claim object?
+ANS : OWD Setting	What It Means
+Private	Only record owner and people above in hierarchy can see the record
+Public Read Only	Everyone can see the record but only owner can edit
+Public Read Write	Everyone can see and edit the record
+Public Read Write Transfer	Everyone can see, edit, and transfer ownership — used for Cases and Leads
+
+OWD stands for Organization Wide Default and it is the starting point of record level security in Salesforce. It defines the baseline level of access that every user gets to every record of an object by default. There are four OWD settings available — Private where only the record owner and people above them in Role Hierarchy can see the record, Public Read Only where everyone can see the record but only the owner can edit it, Public Read Write where everyone can see and edit all records, and Public Read Write Transfer which is used for objects like Cases and Leads where ownership needs to be transferred between users.
+
+In our WLM project we set the OWD on the Claim object to Private because the business did not want teams to see each other's records. The Siding team should only see their own Claim records and the Roofing team should only see their own Claim records — this is sensitive business data and cross team visibility was not acceptable. By setting OWD to Private we made sure that by default nobody gets access to anyone else's records. The record owner can only see their own records. However the Warranty Manager who is above the Processor in the Role Hierarchy automatically gets access to all Claim records owned by their team — because Role Hierarchy always works on top of OWD and opens access upward. Then wherever cross team collaboration was needed we created Sharing Rules on top of that to open specific access between specific groups.
+
+The simple rule is — always start with the most restrictive OWD setting your business needs, and then open up access layer by layer using Role Hierarchy, Sharing Rules, and Manual Sharing. Never start with Public Read Write and try to restrict later — that approach does not work in Salesforce.
